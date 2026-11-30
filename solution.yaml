@@ -1,0 +1,11 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: billing-discrepancy-review-fce5d
+  version: "1.0.0"
+  description: AI agent that identifies discrepancies between customer billing documents and contractual payment terms, delivering a structured billing review summary with recommendations in read-only mode.
+
+assets:
+  - ref: ./assets/billing-discrepancy-review-agent/asset.yaml
+  - ref: ./assets/sap-s4-billing-document-mcp-server/asset.yaml

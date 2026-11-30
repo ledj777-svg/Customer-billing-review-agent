@@ -1,0 +1,41 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: billing-discrepancy-review-agent
+  description: Identifies discrepancies between customer billing documents and contractual payment terms, and delivers a structured billing review summary with recommendations. Operates in strictly read-only mode.
+
+provides:
+  apis:
+    - name: billing-discrepancy-review-agent
+      kind: a2a
+      ordId: customer.build:apiResource:billing-discrepancy-review-fce5d.billing-discrepancy-review-agent:v1
+
+requires:
+  - name: sap-s4-billing-document-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:billing-discrepancy-review-fce5d.sap-s4-billing-document-mcp-server:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

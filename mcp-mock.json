@@ -1,0 +1,196 @@
+{
+  "servers": {
+    "sap-s4-billing-document": {
+      "mcp_server_name": "sap.mcp/api_subsqnt_billg_doc_sbi_srv",
+      "description": "MCP server for the SAP S/4HANA subsequent billing document service — exposes read-only tools for billing discrepancy analysis.",
+      "tools": {
+        "get_metadata_api_subsqnt_billg_doc_sbi_srv": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "Optional filter to restrict returned metadata"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": ["A_SubsqntBillgDocForSelfBillg"],
+            "EntityTypes": {
+              "A_SubsqntBillgDocForSelfBillgType": {
+                "BillingDocument": "Edm.String",
+                "BillingDocumentItem": "Edm.String",
+                "BillingDocumentItemText": "Edm.String",
+                "SubsequentDocument": "Edm.String",
+                "SubsequentDocumentItem": "Edm.String",
+                "BillingDocumentDate": "Edm.DateTime",
+                "NetPaymentAmount": "Edm.Decimal",
+                "TransactionCurrency": "Edm.String",
+                "CustomerPaymentTerms": "Edm.String",
+                "PaymentDueDate": "Edm.DateTime",
+                "SoldToParty": "Edm.String"
+              }
+            }
+          }
+        },
+        "batch_for_api_subsqnt_billg_doc_sbi_srv": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "string",
+                "description": "Batch request body"
+              }
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_billing_documents": {
+          "description": "Retrieve a list of subsequent billing documents from the A_SubsqntBillgDocForSelfBillg collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression (e.g. SoldToParty eq '10001')"
+              },
+              "select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "OData $orderby expression"
+              },
+              "top": {
+                "type": "string",
+                "description": "Maximum number of results to return (max 100)"
+              },
+              "skip": {
+                "type": "string",
+                "description": "Number of results to skip for pagination"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Navigation properties to expand"
+              },
+              "inlinecount": {
+                "type": "string",
+                "description": "Whether to include inline count (allpages or none)"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "0090000001",
+                "BillingDocumentItem": "000010",
+                "BillingDocumentItemText": "Software License Q1",
+                "SubsequentDocument": "5100000001",
+                "SubsequentDocumentItem": "000010",
+                "BillingDocumentDate": "/Date(1738368000000)/",
+                "NetPaymentAmount": "12500.00",
+                "TransactionCurrency": "USD",
+                "CustomerPaymentTerms": "NT30",
+                "PaymentDueDate": "/Date(1741046400000)/",
+                "SoldToParty": "10001"
+              },
+              {
+                "BillingDocument": "0090000002",
+                "BillingDocumentItem": "000010",
+                "BillingDocumentItemText": "Maintenance Services Q1",
+                "SubsequentDocument": "5100000002",
+                "SubsequentDocumentItem": "000010",
+                "BillingDocumentDate": "/Date(1738368000000)/",
+                "NetPaymentAmount": "8750.00",
+                "TransactionCurrency": "USD",
+                "CustomerPaymentTerms": "NT60",
+                "PaymentDueDate": "/Date(1746835200000)/",
+                "SoldToParty": "10001"
+              }
+            ]
+          }
+        },
+        "get_billing_document": {
+          "description": "Retrieve a single billing document by its key fields from the A_SubsqntBillgDocForSelfBillg collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "billingdocument": {
+                "type": "string",
+                "description": "Billing document number"
+              },
+              "billingdocumentitem": {
+                "type": "string",
+                "description": "Billing document item number"
+              },
+              "subsequentdocument": {
+                "type": "string",
+                "description": "Subsequent document number"
+              },
+              "subsequentdocumentitem": {
+                "type": "string",
+                "description": "Subsequent document item number"
+              },
+              "select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Navigation properties to expand"
+              }
+            },
+            "required": ["billingdocument", "billingdocumentitem", "subsequentdocument", "subsequentdocumentitem"]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentItem": "000010",
+            "BillingDocumentItemText": "Software License Q1",
+            "SubsequentDocument": "5100000001",
+            "SubsequentDocumentItem": "000010",
+            "BillingDocumentDate": "/Date(1738368000000)/",
+            "NetPaymentAmount": "12500.00",
+            "TransactionCurrency": "USD",
+            "CustomerPaymentTerms": "NT30",
+            "PaymentDueDate": "/Date(1741046400000)/",
+            "SoldToParty": "10001"
+          }
+        },
+        "count_billing_documents": {
+          "description": "Get the total count of entities in the A_SubsqntBillgDocForSelfBillg collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression to count matching records"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 2
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "billing-discrepancy-review-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 1,
+    "total_tools": 5,
+    "generated_from": ["translation.json"],
+    "generation_date": "2026-11-30"
+  }
+}
